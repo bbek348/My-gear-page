@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ReadVibe — Электронные книги будущего</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Подключаем сочный шрифт Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <div class="nav-container">
+            <a href="index.html" class="logo" style="font-weight:900; font-size:24px; text-decoration:none; color:var(--text-main);">Read<span style="color:var(--accent-hover);">Vibe</span></a>
+            <nav>
+                <button class="burger-menu" id="burger-btn" onclick="document.querySelector('.nav-links').classList.toggle('open')">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                <ul class="nav-links">
+                    <li><a href="index.html" class="active" style="color:var(--accent-hover); background:rgba(255,255,255,0.05);">Главная</a></li>
+                    <li><a href="catalog.html">Каталог</a></li>
+                    <li><a href="about.html">О нас</a></li>
+                    <li><a href="contacts.html">Контакты</a></li>
+                    <li><a href="profile.html">Кабинет</a></li>
+                    <li><a href="auth.html" id="nav-auth">Войти</a></li>
+                </ul>
+            </nav>
+            <div class="header-actions" style="display:flex; align-items:center; gap:15px;">
+                <button id="theme-toggle" class="filter-btn" style="padding: 8px 12px; border-radius: 50%;">🌙</button>
+                <a href="favorites.html" class="fav-icon" style="text-decoration:none; color:var(--text-main);">❤️ <strong id="fav-count" style="color:var(--accent-color);">0</strong></a>
+                <a href="cart.html" class="cart-icon" style="text-decoration:none; color:var(--text-main);">🛒 <strong id="cart-count" style="color:var(--accent-color);">0</strong></a>
+            </div>
+        </div>
+    </header>
+
+    <main class="page-wrapper" style="max-width: 1140px; padding: 40px 20px;">
+        
+        <!-- HERO СЕКЦИЯ -->
+        <section style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 40px; align-items: center; margin-bottom: 80px; position: relative;">
+            
+            <!-- Огромный фоновый неоновый бэкдроп под текстом -->
+            <div style="position: absolute; top: -100px; left: -100px; width: 400px; height: 400px; background: radial-gradient(circle, rgba(129,140,248,0.15) 0%, transparent 70%); pointer-events: none; z-index: 1;"></div>
+            
+            <div style="position: relative; z-index: 2;">
+                <h1 style="font-size: clamp(32px, 5vw, 48px); font-weight: 900; line-height: 1.15; margin: 0 0 20px 0; background: linear-gradient(135deg, #fff 50%, var(--accent-hover) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; letter-spacing: -0.03em;">
+                    Мир цифровых книг в твоем кармане
+                </h1>
+                <p style="font-size: 17px; color: var(--text-muted); line-height: 1.6; margin: 0 0 35px 0; max-width: 500px;">
+                    Тысячи авторов, удобные форматы, умный поиск по 100+ книгам и доступ с любого девайса. Попробуй интерактивное чтение бесплатно и настрой свой идеальный вайб.
+                </p>
+                <a href="catalog.html" class="btn-primary" style="padding: 16px 32px; font-size: 16px; display: inline-block; text-decoration: none; text-align: center; box-shadow: 0 4px 20px rgba(129,140,248,0.3);">
+                    Открыть мега-каталог 🚀
+                </a>
+            </div>
+
+            <!-- Правая часть: Стильный постер в стеклянной рамке -->
+            <div style="display: flex; justify-content: center; position: relative; z-index: 2;">
+                <div class="auth-box" style="margin: 0; padding: 15px; width: 100%; max-width: 420px; overflow: hidden; transform: rotate(1deg); transition: 0.4s;" onmouseover="this.style.transform='rotate(0deg) scale(1.02)'" onmouseout="this.style.transform='rotate(1deg) scale(1)'">
+                    <img src="https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?w=600" alt="Книги" style="width: 100%; height: auto; display: block; border-radius: calc(var(--radius) - 4px); filter: grayscale(20%) contrast(105%);">
+                </div>
+                <!-- Дополнительный декоративный элемент -->
+                <div style="position: absolute; bottom: -20px; left: 20px; background: var(--card-bg); border: 1px solid var(--border-color); backdrop-filter: var(--card-blur); padding: 10px 20px; border-radius: 30px; font-size: 13px; font-weight: 700; color: var(--text-main); box-shadow: var(--shadow-sm);">
+                    🔥 Тренды 2026
+                </div>
+            </div>
+        </section>
+
+        <!-- ОСОБЕННОСТИ / ФИЧИ (Переведены на премиальные карточки) -->
+        <section style="margin-bottom: 40px;">
+            <div style="text-align: center; margin-bottom: 40px;">
+                <h2 style="font-size: 24px; font-weight: 800; margin: 0 0 8px 0; letter-spacing: -0.01em;">Почему выбирают ReadVibe?</h2>
+                <p style="font-size: 14px; color: var(--text-muted); margin: 0;">Технологии на службе у вашего воображения</p>
+            </div>
+
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px;">
+                
+                <!-- Карточка 1 -->
+                <div class="stat-card" style="padding: 30px 25px; text-align: left; min-width: auto; display: flex; flex-direction: column; gap: 12px;">
+                    <div style="font-size: 32px; filter: drop-shadow(0 0 8px var(--accent-color));">⚡</div>
+                    <h3 style="font-size: 18px; font-weight: 700; margin: 0; color: var(--text-main);">Мгновенный доступ</h3>
+                    <p style="font-size: 14px; color: var(--text-muted); line-height: 1.5; margin: 0;">Читайте любимые произведения онлайн сразу после авторизации без ожидания загрузок.</p>
+                </div>
+
+                <!-- Карточка 2 -->
+                <div class="stat-card" style="padding: 30px 25px; text-align: left; min-width: auto; display: flex; flex-direction: column; gap: 12px;">
+                    <div style="font-size: 32px; filter: drop-shadow(0 0 8px var(--accent-hover));">❤️</div>
+                    <h3 style="font-size: 18px; font-weight: 700; margin: 0; color: var(--text-main);">Умное избранное</h3>
+                    <p style="font-size: 14px; color: var(--text-muted); line-height: 1.5; margin: 0;">Добавляйте книги в личные закладки в один клик и формируйте уникальные полки.</p>
+                </div>
+
+                <!-- Карточка 3 -->
+                <div class="stat-card" style="padding: 30px 25px; text-align: left; min-width: auto; display: flex; flex-direction: column; gap: 12px;">
+                    <div style="font-size: 32px; filter: drop-shadow(0 0 8px #a855f7);">📊</div>
+                    <h3 style="font-size: 18px; font-weight: 700; margin: 0; color: var(--text-main);">Прогресс чтения</h3>
+                    <p style="font-size: 14px; color: var(--text-muted); line-height: 1.5; margin: 0;">Умная система автоматически запоминает страницу, на которой вы остановились.</p>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <footer style="margin-top: auto; border-top: 1px solid var(--border-color); padding: 25px 0; text-align: center; background: var(--card-bg); backdrop-filter: var(--card-blur);">
+        <div class="nav-container" style="justify-content: center;">
+            <p style="color: var(--text-muted); margin: 0; font-size: 14px;">&copy; 2026 ReadVibe. Все права защищены.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

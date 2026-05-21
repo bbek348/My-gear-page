@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Корзина — ReadVibe</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="container header-container">
+            <a href="index.html" class="logo">Read<span>Vibe</span></a>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="index.html">Главная</a></li>
+                    <li><a href="catalog.html">Каталог</a></li>
+                    <li><a href="about.html">О нас</a></li>
+                    <li><a href="contacts.html">Контакты</a></li>
+                    <li><a href="profile.html" id="nav-profile" style="display:none;">Кабинет</a></li>
+                    <li><a href="auth.html" id="nav-auth">Войти</a></li>
+                </ul>
+            </nav>
+            <div class="header-actions">
+                <button id="theme-toggle" class="btn-icon">🌙</button>
+                <a href="favorites.html" class="fav-icon">❤️ <strong id="fav-count">0</strong></a>
+                <a href="cart.html" class="cart-icon active-nav">🛒 <strong id="cart-count">0</strong></a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container page-padding">
+        <h2>Ваша корзина</h2>
+        <div id="cart-unauthorized" class="auth-notice" style="display: none;">
+            <p>👋 Чтобы прочитать бесплатно или купить книги, пройдите быструю авторизацию.</p>
+            <a href="auth.html" class="btn-primary" style="margin-top: 15px;">Войти</a>
+        </div>
+        <div id="cart-authorized" style="display: none;">
+            <div class="cart-wrapper">
+                <div id="cart-items-list" class="cart-items-container"></div>
+                <div class="cart-summary">
+                    <h3>Итого:</h3>
+                    <p>Книг: <strong id="summary-count">0</strong></p>
+                    <p>Сумма: <strong id="summary-price">0 ₽</strong></p>
+                    <button class="btn-primary form-wide-btn" onclick="checkoutAll('buy')">Купить все</button>
+                    <button class="btn-secondary form-wide-btn" onclick="checkoutAll('free')" style="margin-top: 10px;">Забрать бесплатно после рега</button>
+                </div>
+            </div>
+        </div>
+        <div id="cart-empty" style="display: none; text-align: center; padding: 40px 0;">
+            <p>Корзина пуста.</p> <a href="catalog.html" class="btn-primary" style="margin-top:15px;">В каталог</a>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container footer-container"><p>&copy; 2026 ReadVibe. Все права защищены.</p></div>
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>

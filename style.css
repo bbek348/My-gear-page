@@ -1,0 +1,459 @@
+/* --- КРУТЫЕ И ЯРКИЕ ПЕРЕМЕННЫЕ (КИБЕРПАУНК / APPLE GLASS) --- */
+:root {
+    --bg-gradient: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #2e1065 100%); /* Глубокий космический фон */
+    --card-bg: rgba(255, 255, 255, 0.07); /* Стеклянный эффект */
+    --card-blur: blur(16px);
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+    --accent-color: #818cf8; /* Насыщенный индиго */
+    --accent-hover: #c084fc; /* Неоновый фиолетовый на ховер */
+    --border-color: rgba(255, 255, 255, 0.1);
+    --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.2);
+    --shadow-md: 0 12px 30px rgba(129, 140, 248, 0.15); /* Светящаяся тень */
+    --radius: 16px;
+    --max-width: 1200px;
+}
+
+/* Настройки для светлой темы (если переключается), делаем сочный матовый белый */
+[data-theme="light"] {
+    --bg-gradient: linear-gradient(135deg, #eef2f6 0%, #e0e7ff 100%);
+    --card-bg: rgba(255, 255, 255, 0.65);
+    --text-main: #0f172a;
+    --text-muted: #64748b;
+    --accent-color: #4f46e5;
+    --accent-hover: #7c3aed;
+    --border-color: rgba(0, 0, 0, 0.06);
+    --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 16px 32px rgba(79, 70, 229, 0.12);
+}
+
+/* --- ОСНОВА СТРАНИЦЫ --- */
+body {
+    background: var(--bg-gradient);
+    background-attachment: fixed;
+    color: var(--text-main);
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    transition: background 0.5s ease, color 0.3s;
+}
+
+/* ГЛАВНЫЙ КОНТЕЙНЕР */
+.container, main, .page-wrapper {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 40px 20px;
+    box-sizing: border-box;
+}
+
+/* Градиентные, объемные заголовки */
+h1, h2, .page-title {
+    text-align: center;
+    margin-bottom: 40px;
+    font-weight: 800;
+    font-size: 2.5rem;
+    letter-spacing: -0.05em;
+    background: linear-gradient(135deg, #fff 30%, var(--accent-hover) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+[data-theme="light"] h1, [data-theme="light"] h2 {
+    background: linear-gradient(135deg, #0f172a 30%, var(--accent-color) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* --- НЕОНОВАЯ ШАПКА САЙТА --- */
+header, nav {
+    background: var(--card-bg);
+    backdrop-filter: var(--card-blur);
+    -webkit-backdrop-filter: var(--card-blur);
+    border-bottom: 1px solid var(--border-color);
+    box-shadow: var(--shadow-sm);
+    padding: 18px 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.nav-container, header > div, nav > div {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-sizing: border-box;
+}
+
+/* Ссылки меню с неоновым подчеркиванием */
+nav ul, .nav-links {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    list-style: none;
+    margin: 0; padding: 0; gap: 10px;
+}
+
+nav ul li a, .nav-links li a {
+    color: var(--text-main);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 15px;
+    padding: 10px 20px;
+    border-radius: 20px;
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+nav ul li a:hover, .nav-links li a:hover {
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--accent-hover);
+    box-shadow: inset 0 0 10px rgba(255, 255, 255, 0.05);
+}
+
+/* --- СТИЛЬНЫЙ ПОИСК И КНОПКИ ФИЛЬТРОВ --- */
+.toolbar, .filters-container, .search-box {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin: 30px auto 40px auto;
+    max-width: 900px;
+}
+
+/* Капсульные футуристичные кнопки */
+.filter-btn {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    color: var(--text-main);
+    padding: 10px 22px;
+    border-radius: 30px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 14px;
+    backdrop-filter: var(--card-blur);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.filter-btn:hover {
+    border-color: var(--accent-color);
+    transform: translateY(-2px);
+}
+
+.filter-btn.active {
+    background: linear-gradient(135deg, var(--accent-color) 0%, var(--accent-hover) 100%);
+    color: #white;
+    border-color: transparent;
+    box-shadow: 0 8px 20px rgba(129, 140, 248, 0.4);
+}
+
+/* Ввод текста поиска */
+.search-box input, #book-search {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    padding: 12px 20px;
+    border-radius: 30px;
+    color: var(--text-main);
+    font-size: 15px;
+    outline: none;
+    backdrop-filter: var(--card-blur);
+    transition: all 0.3s;
+}
+
+.search-box input:focus, #book-search:focus {
+    border-color: var(--accent-hover);
+    box-shadow: 0 0 15px rgba(192, 132, 252, 0.2);
+}
+
+/* --- СЕТКА КАТАЛОГА --- */
+#catalog-grid, #favorites-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 30px;
+    margin: 0 auto;
+}
+
+/* --- КАРТОЧКА КНИГИ (ВАУ-ЭФФЕКТ) --- */
+.book-card {
+    background: var(--card-bg);
+    backdrop-filter: var(--card-blur);
+    -webkit-backdrop-filter: var(--card-blur);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    padding: 18px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s, border-color 0.4s;
+    overflow: hidden;
+}
+
+.book-card::before { /* Легкий внутренний блик сверху */
+    content: '';
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: linear-gradient(180deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0) 100%);
+    pointer-events: none;
+}
+
+.book-card:hover {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: var(--shadow-md);
+    border-color: var(--accent-hover);
+}
+
+/* Обложка книги внутри карточки */
+.book-card img {
+    width: 100%;
+    aspect-ratio: 2 / 3;
+    object-fit: cover;
+    border-radius: calc(var(--radius) - 6px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+    transition: transform 0.5s ease;
+}
+
+.book-card:hover img {
+    transform: scale(1.03); /* Картинка слегка увеличивается при наведении */
+}
+
+/* Инфо-блок текста */
+.book-info h4 {
+    margin: 18px 0 6px 0;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
+.book-info .author {
+    margin: 0 0 14px 0;
+    font-size: 14px;
+    color: var(--text-muted);
+}
+
+.book-info .price {
+    font-weight: 800;
+    font-size: 22px;
+    background: linear-gradient(135deg, #fff 0%, var(--accent-color) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin: 10px 0 16px 0;
+}
+[data-theme="light"] .book-info .price {
+    background: none;
+    -webkit-text-fill-color: initial;
+    color: var(--accent-color);
+}
+
+/* Сверкающая кнопка «В корзину» */
+.btn-buy, .btn-primary {
+    background: linear-gradient(135deg, var(--accent-color) 0%, var(--accent-hover) 100%);
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 0.03em;
+    width: 100%;
+    box-shadow: 0 4px 15px rgba(129, 140, 248, 0.2);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.btn-buy:hover, .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(192, 132, 252, 0.4);
+    filter: brightness(1.1);
+}
+
+/* Лайк кнопка */
+.fav-btn-badge {
+    position: absolute;
+    top: 26px; right: 26px;
+    background: rgba(15, 23, 42, 0.6);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255,255,255,0.1); 
+    border-radius: 50%;
+    width: 40px; height: 40px;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.2s;
+    z-index: 10;
+}
+
+.fav-btn-badge:hover {
+    transform: scale(1.15);
+    background: rgba(239, 68, 68, 0.2);
+    border-color: #ef4444;
+}
+
+/* --- КОРЗИНА И ЛИЧНЫЙ КАБИНЕТ СПИСКИ --- */
+.cart-container, .shelf-container, #cart-authorized, #my-shelf-grid {
+    max-width: 850px;
+    margin: 0 auto;
+}
+
+.shelf-item, .cart-item {
+    background: var(--card-bg);
+    backdrop-filter: var(--card-blur);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    display: flex;
+    gap: 25px;
+    align-items: center;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.3s;
+}
+
+.shelf-item:hover, .cart-item:hover {
+    transform: translateX(4px);
+    border-color: var(--border-color);
+}
+
+.shelf-item img, .cart-item img {
+    width: 80px;
+    aspect-ratio: 2/3;
+    object-fit: cover;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+}
+
+/* --- НЕОНОВАЯ АВТОРИЗАЦИЯ --- */
+.auth-box {
+    max-width: 420px;
+    margin: 80px auto;
+    padding: 40px 35px;
+    background: var(--card-bg);
+    backdrop-filter: var(--card-blur);
+    border: 1px solid var(--border-color);
+    border-radius: 24px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+}
+
+.auth-tabs {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-bottom: 30px;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 15px;
+}
+
+.auth-tab {
+    background: none; border: none;
+    color: var(--text-muted);
+    font-size: 18px; font-weight: 700; cursor: pointer;
+    transition: all 0.3s;
+}
+
+.auth-tab.active {
+    color: var(--accent-hover);
+    text-shadow: 0 0 10px rgba(192, 132, 252, 0.4);
+}
+
+.auth-box input {
+    width: 100%;
+    padding: 14px 20px;
+    margin-bottom: 18px;
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+    background: rgba(0, 0, 0, 0.2);
+    color: var(--text-main);
+    font-size: 15px;
+    outline: none;
+    box-sizing: border-box;
+    transition: all 0.3s;
+}
+
+.auth-box input:focus {
+    border-color: var(--accent-color);
+    background: rgba(0, 0, 0, 0.3);
+}
+
+/* --- КРАСИВОЕ МОДАЛЬНОЕ ОКНО --- */
+#book-modal {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(15, 23, 42, 0.8);
+    backdrop-filter: blur(12px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.modal-content {
+    background: linear-gradient(135deg, rgba(30, 41, 59, 0.9) 0%, rgba(15, 23, 42, 0.95) 100%);
+    border: 1px solid var(--border-color);
+    padding: 40px;
+    border-radius: 24px;
+    max-width: 650px;
+    width: 90%;
+    display: flex;
+    gap: 30px;
+    position: relative;
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5);
+}
+
+/* --- СТАТИСТИКА В СТИЛЕ СЧЕТЧИКОВ ИГРЫ --- */
+.stats-container {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    max-width: 950px;
+    margin: 50px auto;
+    flex-wrap: wrap;
+}
+
+.stat-card {
+    background: var(--card-bg);
+    backdrop-filter: var(--card-blur);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    padding: 25px;
+    text-align: center;
+    min-width: 220px;
+    flex: 1;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.3s, border-color 0.3s;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--accent-color);
+}
+
+.astat-num {
+    font-size: 44px;
+    font-weight: 900;
+    background: linear-gradient(135deg, var(--accent-color) 0%, var(--accent-hover) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    display: block;
+    margin-bottom: 8px;
+}
+
+/* --- ЧЁТКИЙ БУРГЕР МЕНЮ --- */
+.burger-menu, .menu-toggle {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 28px;
+    height: 18px;
+    background: none; border: none; cursor: pointer; padding: 0;
+}
+
+.burger-menu span, .menu-toggle span {
+    display: block;
+    width: 100%;
+    height: 3px;
+    background-color: var(--text-main);
+    border-radius: 3px;
+}

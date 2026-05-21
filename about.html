@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>О нас — ReadVibe</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Подключаем сочный шрифт Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        /* Дополнительные стили для анимации переворота 3D-карточек ДНК */
+        .dna-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin: 30px 0 60px 0;
+        }
+        .dna-card {
+            background: transparent;
+            height: 240px;
+            perspective: 1000px;
+            cursor: pointer;
+        }
+        .dna-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            transform-style: preserve-3d;
+        }
+        .dna-card.flipped .dna-inner {
+            transform: rotateY(180deg);
+        }
+        .dna-front, .dna-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: var(--radius);
+            border: 1px solid var(--border-color);
+            background: var(--card-bg);
+            backdrop-filter: var(--card-blur);
+            padding: 24px;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            box-shadow: var(--shadow-sm);
+        }
+        .dna-back {
+            transform: rotateY(180deg);
+            background: linear-gradient(135deg, rgba(129, 140, 248, 0.15) 0%, rgba(192, 132, 252, 0.15) 100%);
+            border-color: var(--accent-hover);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="nav-container">
+            <a href="index.html" class="logo" style="font-weight:900; font-size:24px; text-decoration:none; color:var(--text-main);">Read<span style="color:var(--accent-hover);">Vibe</span></a>
+            <nav>
+               <button class="burger-menu" id="burger-btn" onclick="document.querySelector('.nav-links').classList.toggle('open')">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                <ul class="nav-links">
+                    <li><a href="index.html">Главная</a></li>
+                    <li><a href="catalog.html">Каталог</a></li>
+                    <li><a href="about.html" class="active" style="color:var(--accent-hover); background:rgba(255,255,255,0.05);">О нас</a></li>
+                    <li><a href="contacts.html">Контакты</a></li>
+                    <li><a href="profile.html">Кабинет</a></li>
+                    <li><a href="auth.html" id="nav-auth">Войти</a></li>
+                </ul>
+            </nav>
+            <div class="header-actions" style="display:flex; align-items:center; gap:15px;">
+                <button id="theme-toggle" class="filter-btn" style="padding: 8px 12px; border-radius: 50%;">🌙</button>
+                <a href="favorites.html" class="fav-icon" style="text-decoration:none; color:var(--text-main);">❤️ <strong id="fav-count" style="color:var(--accent-color);">0</strong></a>
+                <a href="cart.html" class="cart-icon" style="text-decoration:none; color:var(--text-main);">🛒 <strong id="cart-count" style="color:var(--accent-color);">0</strong></a>
+            </div>
+        </div>
+    </header>
+
+    <main class="page-wrapper" style="max-width: 1100px; padding: 40px 20px;">
+        
+        <!-- Главный баннер -->
+        <section class="auth-box" style="margin: 0 auto 60px auto; max-width: 100%; text-align: center; padding: 50px 30px; position: relative;">
+            <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 300px; height: 150px; background: radial-gradient(circle, rgba(129,140,248,0.2) 0%, transparent 70%); pointer-events: none; z-index: 1;"></div>
+            
+            <div style="position: relative; z-index: 2;">
+                <div style="background: linear-gradient(135deg, var(--accent-color) 0%, var(--accent-hover) 100%); color: white; display: inline-block; padding: 6px 16px; border-radius: 20px; font-weight: 700; font-size: 13px; letter-spacing: 0.05em; margin-bottom: 20px; box-shadow: 0 4px 15px rgba(129,140,248,0.3);">
+                    ⚡ Проект года 2026
+                </div>
+                <h2 style="font-size: 32px; font-weight: 900; margin: 0 0 15px 0; background: linear-gradient(135deg, #fff 40%, var(--accent-hover) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Мы ломаем стереотипы о чтении</h2>
+                <p style="font-size: 17px; color: var(--text-muted); max-width: 700px; margin: 0 auto; line-height: 1.6;">ReadVibe — это не просто библиотека. Это цифровое убежище для тех, кто ищет вайб в каждой строчке, ценит скорость и обожает кастомизацию под себя.</p>
+            </div>
+        </section>
+
+        <!-- Интерактивные карточки ценностей -->
+        <h3 style="font-size: 22px; font-weight: 800; text-align: center; margin-bottom: 5px; letter-spacing: -0.02em;">✨ Наши ДНК</h3>
+        <p style="text-align: center; font-size: 14px; color: var(--text-muted); margin: 0 0 30px 0;">Кликните на карточку, чтобы узнать наш главный секрет</p>
+        
+        <div class="dna-grid">
+            <div class="dna-card" onclick="this.classList.toggle('flipped')">
+                <div class="dna-inner">
+                    <div class="dna-front">
+                        <div style="font-size: 40px; margin-bottom: 15px; filter: drop-shadow(0 0 10px rgba(255,255,255,0.2));">🦊</div>
+                        <h4 style="font-size: 18px; margin: 0 0 8px 0; font-weight: 700;">Абсолютная свобода</h4>
+                        <p style="font-size: 14px; color: var(--text-muted); margin: 0;">Никаких навязчивых подписок.</p>
+                    </div>
+                    <div class="dna-back">
+                        <p style="font-size: 14px; line-height: 1.5; margin: 0; font-weight: 500;">Мы верим, что знания должны быть открытыми. Кнопка «Читать бесплатно» в корзине — наш осознанный шаг. Читайте всё и сразу без ограничений и карт!</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dna-card" onclick="this.classList.toggle('flipped')">
+                <div class="dna-inner">
+                    <div class="dna-front">
+                        <div style="font-size: 40px; margin-bottom: 15px; filter: drop-shadow(0 0 10px var(--accent-color));">⚡</div>
+                        <h4 style="font-size: 18px; margin: 0 0 8px 0; font-weight: 700;">Скорость 2026</h4>
+                        <p style="font-size: 14px; color: var(--text-muted); margin: 0;">Загрузка за 0.01 секунды.</p>
+                    </div>
+                    <div class="dna-back">
+                        <p style="font-size: 14px; line-height: 1.5; margin: 0; font-weight: 500;">Вся база из книг мгновенно разворачивается прямо в твоем браузере через умный кэш и LocalStorage. Приложение будет летать даже в глухом лесу автономно!</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dna-card" onclick="this.classList.toggle('flipped')">
+                <div class="dna-inner">
+                    <div class="dna-front">
+                        <div style="font-size: 40px; margin-bottom: 15px; filter: drop-shadow(0 0 10px var(--accent-hover));">🎨</div>
+                        <h4 style="font-size: 18px; margin: 0 0 8px 0; font-weight: 700;">Кастомизация</h4>
+                        <p style="font-size: 14px; color: var(--text-muted); margin: 0;">Твой личный вайб.</p>
+                    </div>
+                    <div class="dna-back">
+                        <p style="font-size: 14px; line-height: 1.5; margin: 0; font-weight: 500;">Переключай темы по настроению, кастомизируй прогресс-бар, вешай оценки, собирай полки. Это приложение подстраивается под тебя, а не диктует свои условия.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Секция статистики (Использует классы из твоего CSS) -->
+        <section class="stats-container" style="margin-bottom: 70px;">
+            <div class="stat-card">
+                <span class="astat-num">100</span>
+                <p style="margin: 0; font-size: 14px; color: var(--text-muted); font-weight: 600;">Эксклюзивных томов</p>
+            </div>
+            <div class="stat-card">
+                <span class="astat-num">24/7</span>
+                <p style="margin: 0; font-size: 14px; color: var(--text-muted); font-weight: 600;">Ламповая поддержка</p>
+            </div>
+            <div class="stat-card">
+                <span class="astat-num">0</span>
+                <p style="margin: 0; font-size: 14px; color: var(--text-muted); font-weight: 600;">Нервных клеток утеряно</p>
+            </div>
+        </section>
+
+        <!-- Наша команда -->
+        <h3 style="font-size: 22px; font-weight: 800; text-align: center; margin-bottom: 40px; letter-spacing: -0.02em;">🐙 Банда ReadVibe</h3>
+        
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px;">
+            
+            <!-- Участник 1 -->
+            <div class="stat-card" style="text-align: center; padding: 30px 20px; display: flex; flex-direction: column; align-items: center; min-width: auto;">
+                <div style="position: relative; width: 110px; height: 110px; margin-bottom: 20px;">
+                    <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border-radius: 50%; background: linear-gradient(135deg, var(--accent-color), var(--accent-hover)); padding: 3px; box-sizing: border-box; box-shadow: 0 0 15px rgba(129,140,248,0.3);">
+                        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=300" alt="PM" style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%; border: 3px solid #1e1b4b;">
+                    </div>
+                </div>
+                <h4 style="font-size: 17px; font-weight: 700; margin: 0 0 4px 0;">Аня «Дедлайн» Ковалева</h4>
+                <p style="font-size: 12px; font-weight: 700; color: var(--accent-hover); text-transform: uppercase; letter-spacing: 0.05em; margin: 0 0 15px 0;">Product Manager</p>
+                <span style="font-size: 13px; color: var(--text-muted); font-style: italic; line-height: 1.4;">«Если фичи нет в изначальном ТЗ, значит она будет добавлена на прод через 5 минут»</span>
+            </div>
+
+            <!-- Участник 2 -->
+            <div class="stat-card" style="text-align: center; padding: 30px 20px; display: flex; flex-direction: column; align-items: center; min-width: auto;">
+                <div style="position: relative; width: 110px; height: 110px; margin-bottom: 20px;">
+                    <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border-radius: 50%; background: linear-gradient(135deg, var(--accent-color), var(--accent-hover)); padding: 3px; box-sizing: border-box; box-shadow: 0 0 15px rgba(129,140,248,0.3);">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=300" alt="Dev" style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%; border: 3px solid #1e1b4b;">
+                    </div>
+                </div>
+                <h4 style="font-size: 17px; font-weight: 700; margin: 0 0 4px 0;">Леша «Багфикс» Петров</h4>
+                <p style="font-size: 12px; font-weight: 700; color: var(--accent-hover); text-transform: uppercase; letter-spacing: 0.05em; margin: 0 0 15px 0;">Lead Developer</p>
+                <span style="font-size: 13px; color: var(--text-muted); font-style: italic; line-height: 1.4;">«Приложение работает идеально. Почему? Я не знаю. Очень прошу: не трогайте его»</span>
+            </div>
+
+            <!-- Участник 3 -->
+            <div class="stat-card" style="text-align: center; padding: 30px 20px; display: flex; flex-direction: column; align-items: center; min-width: auto;">
+                <div style="position: relative; width: 110px; height: 110px; margin-bottom: 20px;">
+                    <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border-radius: 50%; background: linear-gradient(135deg, var(--accent-color), var(--accent-hover)); padding: 3px; box-sizing: border-box; box-shadow: 0 0 15px rgba(129,140,248,0.3);">
+                        <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?w=300" alt="UI" style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%; border: 3px solid #1e1b4b;">
+                    </div>
+                </div>
+                <h4 style="font-size: 17px; font-weight: 700; margin: 0 0 4px 0;">Маша «Вайб» Сидорова</h4>
+                <p style="font-size: 12px; font-weight: 700; color: var(--accent-hover); text-transform: uppercase; letter-spacing: 0.05em; margin: 0 0 15px 0;">UI/UX Designer</p>
+                <span style="font-size: 13px; color: var(--text-muted); font-style: italic; line-height: 1.4;">«Сдвинула пиксель влево, добавила стекла, и сайт сразу заиграл премиальными красками»</span>
+            </div>
+
+        </div>
+    </main>
+
+    <footer style="margin-top: 80px; border-top: 1px solid var(--border-color); padding: 25px 0; text-align: center; background: var(--card-bg); backdrop-filter: var(--card-blur);">
+        <div class="nav-container" style="justify-content: center;">
+            <p style="color: var(--text-muted); margin: 0; font-size: 14px;">&copy; 2026 ReadVibe. Сделано с любовью и долей безумия.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

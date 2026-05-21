@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вход / Регистрация — ReadVibe</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Подключаем сочный шрифт Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <div class="nav-container">
+            <a href="index.html" class="logo" style="font-weight:900; font-size:24px; text-decoration:none; color:var(--text-main);">Read<span style="color:var(--accent-hover);">Vibe</span></a>
+            <nav>
+                <button class="burger-menu" id="burger-btn" onclick="document.querySelector('.nav-links').classList.toggle('open')">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                </button>
+                <ul class="nav-links">
+                    <li><a href="index.html">Главная</a></li>
+                    <li><a href="catalog.html">Каталог</a></li>
+                    <li><a href="about.html">О нас</a></li>
+                    <li><a href="contacts.html">Контакты</a></li>
+                    <li><a href="profile.html">Кабинет</a></li>
+                    <li><a href="auth.html" class="active" id="nav-auth" style="color:var(--accent-hover); background:rgba(255,255,255,0.05);">Войти</a></li>
+                </ul>
+            </nav>
+            <div class="header-actions" style="display:flex; align-items:center; gap:15px;">
+                <button id="theme-toggle" class="filter-btn" style="padding: 8px 12px; border-radius: 50%;">🌙</button>
+                <a href="favorites.html" class="fav-icon" style="text-decoration:none; color:var(--text-main);">❤️ <strong id="fav-count" style="color:var(--accent-color);">0</strong></a>
+                <a href="cart.html" class="cart-icon" style="text-decoration:none; color:var(--text-main);">🛒 <strong id="cart-count" style="color:var(--accent-color);">0</strong></a>
+            </div>
+        </div>
+    </header>
+
+    <main class="page-wrapper" style="display: flex; align-items: center; justify-content: center; min-height: calc(100vh - 180px); padding: 20px 0;">
+        
+        <!-- Основной стеклянный бокс авторизации -->
+        <div class="auth-box" style="margin: 0; width: 100%; max-width: 440px; position: relative; overflow: hidden;">
+            
+            <!-- Декоративный неоновый блик внутри карточки -->
+            <div style="position: absolute; top: -50px; right: -50px; width: 150px; height: 150px; background: radial-gradient(circle, rgba(192,132,252,0.2) 0%, transparent 70%); pointer-events: none;"></div>
+            
+            <!-- Переключатели табов с красивым нижним подчеркиванием -->
+            <div class="auth-tabs" style="display: flex; justify-content: space-around; position: relative;">
+                <button id="tab-login" class="auth-tab active" onclick="switchAuthTab('login')" style="padding-bottom: 10px; width: 50%;">Вход</button>
+                <button id="tab-register" class="auth-tab" onclick="switchAuthTab('register')" style="padding-bottom: 10px; width: 50%;">Регистрация</button>
+            </div>
+
+            <!-- ФОРМА 1: ВХОД -->
+            <form id="login-form" onsubmit="handleLogin(event)" style="transition: all 0.4s ease;">
+                <div style="text-align: center; margin-bottom: 25px;">
+                    <p style="font-size: 14px; color: var(--text-muted); margin: 0;">Рады возвращению! Введите свои данные.</p>
+                </div>
+                
+                <div style="margin-bottom: 18px;">
+                    <label style="display:block; margin-bottom: 6px; font-size:13px; color:var(--text-muted); font-weight:600; letter-spacing: 0.02em;">ЛОГИН ИЛИ EMAIL</label>
+                    <input type="text" id="login-username" required placeholder="Например: admin" style="width:100%; margin-bottom: 0;">
+                </div>
+                
+                <div style="margin-bottom: 25px;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+                        <label style="font-size:13px; color:var(--text-muted); font-weight:600; letter-spacing: 0.02em;">ПАРОЛЬ</label>
+                        <span style="font-size: 11px; color: var(--accent-color); cursor: pointer;" onclick="alert('Для теста используйте: admin / admin')">Забыли пароль?</span>
+                    </div>
+                    <input type="password" id="login-password" required placeholder="Например: admin" style="width:100%; margin-bottom: 0;">
+                </div>
+                
+                <button type="submit" class="btn-primary" style="width: 100%; padding: 14px; font-size: 15px;">Войти в аккаунт</button>
+                
+                <div style="text-align: center; margin-top: 20px; font-size: 13px; color: var(--text-muted);">
+                    Быстрый тест сайта: логин <b style="color: var(--accent-hover)">admin</b>, пароль <b style="color: var(--accent-hover)">admin</b>
+                </div>
+            </form>
+
+            <!-- ФОРМА 2: РЕГИСТРАЦИЯ -->
+            <form id="register-form" onsubmit="handleRegister(event)" style="display: none; transition: all 0.4s ease;">
+                <div style="text-align: center; margin-bottom: 25px;">
+                    <p style="font-size: 14px; color: var(--text-muted); margin: 0;">Создайте профиль для отслеживания любимых книг.</p>
+                </div>
+
+                <div style="margin-bottom: 16px;">
+                    <label style="display:block; margin-bottom: 6px; font-size:13px; color:var(--text-muted); font-weight:600;">ВАШЕ ИМЯ</label>
+                    <input type="text" id="reg-name" required placeholder="Александр" style="width:100%; margin-bottom: 0;">
+                </div>
+
+                <div style="margin-bottom: 16px;">
+                    <label style="display:block; margin-bottom: 6px; font-size:13px; color:var(--text-muted); font-weight:600;">УНИКАЛЬНЫЙ ЛОГИН</label>
+                    <input type="text" id="reg-username" required placeholder="alex_vibe" style="width:100%; margin-bottom: 0;">
+                </div>
+
+                <div style="margin-bottom: 16px;">
+                    <label style="display:block; margin-bottom: 6px; font-size:13px; color:var(--text-muted); font-weight:600;">EMAIL</label>
+                    <input type="email" id="reg-email" required placeholder="alex@readvibe.ru" style="width:100%; margin-bottom: 0;">
+                </div>
+
+                <div style="margin-bottom: 25px;">
+                    <label style="display:block; margin-bottom: 6px; font-size:13px; color:var(--text-muted); font-weight:600;">ПРИДУМАЙТЕ ПАРОЛЬ</label>
+                    <input type="password" id="reg-password" required placeholder="••••••••" style="width:100%; margin-bottom: 0;">
+                </div>
+
+                <button type="submit" class="btn-primary" style="width: 100%; padding: 14px; font-size: 15px;">Создать аккаунт</button>
+            </form>
+
+        </div>
+    </main>
+
+    <!-- Функция для плавного переключения табов на чистом JS -->
+    <script>
+        function switchAuthTab(tab) {
+            const loginForm = document.getElementById('login-form');
+            const registerForm = document.getElementById('register-form');
+            const tabLogin = document.getElementById('tab-login');
+            const tabRegister = document.getElementById('tab-register');
+
+            if (tab === 'login') {
+                loginForm.style.display = 'block';
+                registerForm.style.display = 'none';
+                tabLogin.classList.add('active');
+                tabRegister.classList.remove('active');
+            } else {
+                loginForm.style.display = 'none';
+                registerForm.style.display = 'block';
+                tabLogin.classList.remove('active');
+                tabRegister.classList.add('active');
+            }
+        }
+    </script>
+    <script src="script.js"></script>
+</body>
+</html>

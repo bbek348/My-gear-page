@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Личный кабинет — ReadVibe</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Подключаем сочный шрифт Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <div class="nav-container">
+            <a href="index.html" class="logo" style="font-weight:900; font-size:24px; text-decoration:none; color:var(--text-main);">Read<span style="color:var(--accent-hover);">Vibe</span></a>
+            <nav>
+                <button class="burger-menu" id="burger-btn" onclick="document.querySelector('.nav-links').classList.toggle('open')">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                <ul class="nav-links">
+                    <li><a href="index.html">Главная</a></li>
+                    <li><a href="catalog.html">Каталог</a></li>
+                    <li><a href="about.html">О нас</a></li>
+                    <li><a href="contacts.html">Контакты</a></li>
+                    <li><a href="profile.html" class="active" id="nav-profile" style="color:var(--accent-hover); background:rgba(255,255,255,0.05);">Кабинет</a></li>
+                    <li><a href="auth.html" id="nav-auth">Войти</a></li>
+                </ul>
+            </nav>
+            <div class="header-actions" style="display:flex; align-items:center; gap:15px;">
+                <button id="theme-toggle" class="filter-btn" style="padding: 8px 12px; border-radius: 50%;">🌙</button>
+                <a href="favorites.html" class="fav-icon" style="text-decoration:none; color:var(--text-main);">❤️ <strong id="fav-count" style="color:var(--accent-color);">0</strong></a>
+                <a href="cart.html" class="cart-icon" style="text-decoration:none; color:var(--text-main);">🛒 <strong id="cart-count" style="color:var(--accent-color);">0</strong></a>
+            </div>
+        </div>
+    </header>
+
+    <main class="page-wrapper" style="max-width: 1100px; padding: 40px 20px;">
+        
+        <!-- ДВУХКОЛОНОЧНЫЙ ЛЕЙАУТ ПРОФИЛЯ -->
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; align-items: start;">
+            
+            <!-- ЛЕВАЯ КОЛОНКА: КАРТОЧКА ЮЗЕРА -->
+            <div class="auth-box" style="margin: 0; text-align: center; padding: 40px 20px; position: relative;">
+                <!-- Свечение за аватаром -->
+                <div style="position: absolute; top: 20px; left: 50%; transform: translateX(-50%); width: 120px; height: 120px; background: radial-gradient(circle, var(--accent-color) 0%, transparent 70%); opacity: 0.3; pointer-events: none;"></div>
+                
+                <!-- Аватарка -->
+                <div style="position: relative; width: 110px; height: 110px; margin: 0 auto 20px auto; border-radius: 50%; background: linear-gradient(135deg, var(--accent-color), var(--accent-hover)); padding: 3px; box-sizing: border-box; box-shadow: 0 0 20px rgba(129,140,248,0.4);">
+                    <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=300" alt="Avatar" style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%; border: 3px solid #1e1b4b;">
+                </div>
+
+                <!-- Данные -->
+                <h2 id="profile-name" style="font-size: 22px; font-weight: 800; margin: 0 0 5px 0; color: var(--text-main);">Тестовый Читатель</h2>
+                <p id="profile-username" style="font-size: 14px; color: var(--text-muted); margin: 0 0 15px 0;">@admin</p>
+                
+                <!-- Кастомный статус-бейдж -->
+                <div style="background: rgba(168,85,247,0.15); border: 1px solid var(--accent-hover); color: var(--accent-color); display: inline-block; padding: 6px 16px; border-radius: 20px; font-weight: 700; font-size: 12px; letter-spacing: 0.05em; margin-bottom: 30px; filter: drop-shadow(0 0 8px rgba(168,85,247,0.3));">
+                    💎 Премиум 2026
+                </div>
+
+                <!-- Кнопка Выхода -->
+                <button class="filter-btn" onclick="alert('Выход из профиля...')" style="width: 100%; padding: 12px; border-radius: 12px; color: #ef4444; border-color: rgba(239,68,68,0.2); background: rgba(239,68,68,0.05); font-weight: 600;">
+                    Выйти из системы
+                </button>
+            </div>
+
+            <!-- ПРАВАЯ КОЛОНКА: СТАТИСТИКА И ПОЛКИ -->
+            <div style="display: flex; flex-direction: column; gap: 30px;">
+                
+                <!-- СЕТКА СТАТИСТИКИ -->
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 15px;">
+                    <div class="stat-card" style="padding: 20px; text-align: center; min-width: auto;">
+                        <span style="font-size: 28px; font-weight: 900; color: var(--text-main); display: block; margin-bottom: 2px;">12</span>
+                        <p style="margin: 0; font-size: 12px; color: var(--text-muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.02em;">Книг начато</p>
+                    </div>
+                    <div class="stat-card" style="padding: 20px; text-align: center; min-width: auto;">
+                        <span style="font-size: 28px; font-weight: 900; color: var(--accent-color); display: block; margin-bottom: 2px;">1.4k</span>
+                        <p style="margin: 0; font-size: 12px; color: var(--text-muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.02em;">Страниц</p>
+                    </div>
+                    <div class="stat-card" style="padding: 20px; text-align: center; min-width: auto;">
+                        <span style="font-size: 28px; font-weight: 900; color: var(--accent-hover); display: block; margin-bottom: 2px;">48 ч</span>
+                        <p style="margin: 0; font-size: 12px; color: var(--text-muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.02em;">В трекере</p>
+                    </div>
+                </div>
+
+                <!-- ПОЛКА 1: МОЯ КОРЗИНА / ОЧЕРЕДЬ ЧТЕНИЯ -->
+                <div class="auth-box" style="margin: 0; padding: 25px; width: 100%; max-width: 100%;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                        <h3 style="font-size: 18px; font-weight: 800; margin: 0;">Очередь чтения (Корзина)</h3>
+                        <a href="cart.html" style="font-size: 13px; color: var(--accent-color); text-decoration: none; font-weight: 600;">Перейти 🛒</a>
+                    </div>
+                    <!-- Сюда твой script.js может выплескивать список книг из корзины -->
+                    <div id="profile-cart-shelf" style="display: flex; gap: 15px; overflow-x: auto; padding-bottom: 10px;">
+                        <p style="color: var(--text-muted); font-size: 14px; font-style: italic; margin: 10px 0;">Полка пуста. Самое время заглянуть в каталог!</p>
+                    </div>
+                </div>
+
+                <!-- ПОЛКА 2: ЗАКЛАДКИ / ЛЮБИМОЕ -->
+                <div class="auth-box" style="margin: 0; padding: 25px; width: 100%; max-width: 100%;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                        <h3 style="font-size: 18px; font-weight: 800; margin: 0;">Любимые тома (Избранное)</h3>
+                        <a href="favorites.html" style="font-size: 13px; color: var(--accent-hover); text-decoration: none; font-weight: 600;">Все ❤️</a>
+                    </div>
+                    <!-- Сюда твой script.js может выплескивать список понравившихся книг -->
+                    <div id="profile-fav-shelf" style="display: flex; gap: 15px; overflow-x: auto; padding-bottom: 10px;">
+                        <p style="color: var(--text-muted); font-size: 14px; font-style: italic; margin: 10px 0;">Здесь пока ничего нет. Ставьте лайки книгам в каталоге.</p>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </main>
+
+    <footer style="margin-top: 80px; border-top: 1px solid var(--border-color); padding: 25px 0; text-align: center; background: var(--card-bg); backdrop-filter: var(--card-blur);">
+        <div class="nav-container" style="justify-content: center;">
+            <p style="color: var(--text-muted); margin: 0; font-size: 14px;">&copy; 2026 ReadVibe. Кабинет читателя настроен.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

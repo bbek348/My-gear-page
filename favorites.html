@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Избранное — ReadVibe</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="container header-container">
+            <a href="index.html" class="logo">Read<span>Vibe</span></a>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="index.html">Главная</a></li>
+                    <li><a href="catalog.html">Каталог</a></li>
+                    <li><a href="about.html">О нас</a></li>
+                    <li><a href="contacts.html">Контакты</a></li>
+                    <li><a href="profile.html" id="nav-profile" style="display:none;">Кабинет</a></li>
+                    <li><a href="auth.html" id="nav-auth">Войти</a></li>
+                </ul>
+            </nav>
+            <div class="header-actions">
+                <button id="theme-toggle" class="btn-icon">🌙</button>
+                <a href="favorites.html" class="fav-icon active-nav">❤️ <strong id="fav-count">0</strong></a>
+                <a href="cart.html" class="cart-icon">🛒 <strong id="cart-count">0</strong></a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container page-padding">
+        <h2>Ваш список желаний (❤️)</h2>
+        <div class="books-grid" id="favorites-grid" style="margin-top: 20px;">
+            <!-- JS закинет сюда отложенные книги -->
+        </div>
+        <p id="fav-empty-text" style="display: none; text-align: center; opacity: 0.6; margin-top: 30px;">
+            Вы пока не добавили ни одной книги в избранное.
+        </p>
+    </main>
+
+    <footer>
+        <div class="container footer-container"><p>&copy; 2026 ReadVibe. Все права защищены.</p></div>
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>

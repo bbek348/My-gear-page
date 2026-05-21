@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Каталог — ReadVibe</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Подключаем сочный шрифт Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <div class="nav-container">
+            <a href="index.html" class="logo" style="font-weight:900; font-size:24px; text-decoration:none; color:var(--text-main);">Read<span style="color:var(--accent-hover);">Vibe</span></a>
+            <nav>
+                <button class="burger-menu" id="burger-btn" onclick="document.querySelector('.nav-links').classList.toggle('open')">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                <ul class="nav-links">
+                    <li><a href="index.html">Главная</a></li>
+                    <li><a href="catalog.html" class="active" style="color:var(--accent-hover); background:rgba(255,255,255,0.05);">Каталог</a></li>
+                    <li><a href="about.html">О нас</a></li>
+                    <li><a href="contacts.html">Контакты</a></li>
+                    <li><a href="profile.html">Кабинет</a></li>
+                    <li><a href="auth.html" id="nav-auth">Войти</a></li>
+                </ul>
+            </nav>
+            <div class="header-actions" style="display:flex; align-items:center; gap:15px;">
+                <button id="theme-toggle" class="filter-btn" style="padding: 8px 12px; border-radius: 50%;">🌙</button>
+                <a href="favorites.html" class="fav-icon" style="text-decoration:none; color:var(--text-main);">❤️ <strong id="fav-count" style="color:var(--accent-color);">0</strong></a>
+                <a href="cart.html" class="cart-icon" style="text-decoration:none; color:var(--text-main);">🛒 <strong id="cart-count" style="color:var(--accent-color);">0</strong></a>
+            </div>
+        </div>
+    </header>
+
+    <main class="page-wrapper page-layout" style="padding-top: 40px; padding-bottom: 40px;">
+        
+        <!-- СТИЛЬНЫЙ САЙДБАР (ФИЛЬТРЫ) -->
+        <aside class="sidebar auth-box" style="margin: 0; padding: 25px; height: fit-content; position: sticky; top: 100px;">
+            
+            <!-- Поиск -->
+            <div class="search-box" style="margin-bottom: 20px;">
+                <label style="display:block; margin-bottom: 8px; font-size:12px; color:var(--text-muted); font-weight:600; letter-spacing: 0.03em;">ПОИСК КНИГИ</label>
+                <input type="text" id="book-search" placeholder="Название или автор..." style="width:100%; margin:0;">
+            </div>
+            
+            <!-- Кнопка рандома -->
+            <button class="btn-primary" onclick="openRandomBook()" style="width: 100%; padding: 12px; font-size: 14px; background: linear-gradient(135deg, #a855f7 0%, var(--accent-hover) 100%); margin-bottom: 25px; box-shadow: 0 4px 15px rgba(168,85,247,0.25);">
+                Мне повезет! 🎲
+            </button>
+            
+            <!-- Жанры -->
+            <label style="display:block; margin-bottom: 12px; font-size:12px; color:var(--text-muted); font-weight:600; letter-spacing: 0.03em;">ЖАНРЫ</label>
+            <ul class="filter-list" style="list-style: none; padding: 0; margin: 0 0 30px 0; display: flex; flex-direction: column; gap: 8px;">
+                <li><button class="filter-btn active" data-genre="all" style="width: 100%; text-align: left;">Все жанры</button></li>
+                <li><button class="filter-btn" data-genre="sci-fi" style="width: 100%; text-align: left;">Фантастика</button></li>
+                <li><button class="filter-btn" data-genre="business" style="width: 100%; text-align: left;">Бизнес / Психология</button></li>
+                <li><button class="filter-btn" data-genre="classic" style="width: 100%; text-align: left;">Классика</button></li>
+                <li><button class="filter-btn" data-genre="detective" style="width: 100%; text-align: left;">Детективы</button></li>
+            </ul>
+
+            <!-- Блок фильтра цены -->
+            <div class="price-filter-box" style="border-top: 1px solid var(--border-color); padding-top: 20px;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                    <label style="font-size:12px; color:var(--text-muted); font-weight:600; letter-spacing: 0.03em;">МАКС. ЦЕНА</label>
+                    <span style="font-size: 14px; font-weight: 700; color: var(--accent-color);"><span id="price-val">600</span> ₽</span>
+                </div>
+                <!-- Ползунок с динамическим обновлением цифры -->
+                <input type="range" id="price-range" min="200" max="600" value="600" step="10" style="width: 100%; accent-color: var(--accent-color); cursor: pointer;" oninput="document.getElementById('price-val').innerText = this.value">
+            </div>
+        </aside>
+
+        <!-- СЕКЦИЯ С КНИГАМИ -->
+        <section class="catalog-section">
+            <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 25px; border-bottom: 1px solid var(--border-color); padding-bottom: 15px;">
+                <h2 style="font-size: 24px; font-weight: 800; margin: 0;">Большая библиотека</h2>
+                <span style="font-size: 14px; color: var(--text-muted); font-weight: 600; background: rgba(255,255,255,0.05); padding: 4px 12px; border-radius: 12px; border: 1px solid var(--border-color);">
+                    <span id="books-count" style="color: var(--accent-hover);">100</span> томов
+                </span>
+            </div>
+            
+            <!-- Сюда script.js будет рендерить карточки книг -->
+            <div class="books-grid" id="catalog-grid"></div>
+        </section>
+    </main>
+
+    <!-- МОДАЛЬНОЕ ОКНО ДЛЯ ДЕТАЛЕЙ КНИГИ -->
+    <div id="book-modal" class="modal" style="backdrop-filter: blur(10px); background: rgba(0,0,0,0.6);">
+        <div class="modal-content auth-box" style="max-width: 600px; padding: 30px; position: relative;">
+            <span class="close-modal" onclick="closeModal()" style="position: absolute; top: 15px; right: 20px; font-size: 28px; color: var(--text-muted); cursor: pointer; transition: 0.2s;" onmouseover="this.style.color='var(--accent-color)'" onmouseout="this.style.color='var(--text-muted)'">&times;</span>
+            <div class="modal-body" id="modal-book-details" style="margin-top: 10px;"></div>
+        </div>
+    </div>
+
+    <footer style="margin-top: auto; border-top: 1px solid var(--border-color); padding: 25px 0; text-align: center; background: var(--card-bg); backdrop-filter: var(--card-blur);">
+        <div class="nav-container" style="justify-content: center;">
+            <p style="color: var(--text-muted); margin: 0; font-size: 14px;">&copy; 2026 ReadVibe. Все права защищены.</p>
+        </div>
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>
